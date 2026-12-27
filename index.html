@@ -201,6 +201,13 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;
 @media(min-width:760px){.notes{grid-template-columns:1fr}}
 nav.pages .in{gap:4px}
 nav.pages button{flex:1;padding:10px 4px;font-size:14.5px;white-space:nowrap}
+
+.icon-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14.5px}
+.icon-table th,.icon-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.icon-table th{background:var(--chip);color:var(--navy)}
+.icon-table tr:last-child td{border-bottom:0}
+.icon-name{font-weight:700;white-space:nowrap}
+@media(max-width:640px){.icon-table th:nth-child(3),.icon-table td:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -209,11 +216,11 @@ nav.pages button{flex:1;padding:10px 4px;font-size:14.5px;white-space:nowrap}
 <header class="hero">
   <div class="hero-in">
     <h1>三坐标学习笔记</h1>
-    <p>海克斯康三坐标，PC-DMIS 2020 R1。分四页：我的笔记、从零学起、操纵盒标注、速查与资料。</p>
+    <p>海克斯康三坐标，PC-DMIS 2020 R1。分五页：我的笔记、从零学起、操纵盒标注、图标大全、速查与资料。</p>
     <div class="hero-meta">
       <span>软件 <b>PC-DMIS 2020 R1</b></span>
       <span>测座 <b>电动分度</b></span>
-      <span>笔记更新 <b>2026-12-26</b></span>
+      <span>笔记更新 <b>2026-12-27</b></span>
     </div>
   </div>
 </header>
@@ -223,6 +230,7 @@ nav.pages button{flex:1;padding:10px 4px;font-size:14.5px;white-space:nowrap}
     <button type="button" data-page="notes" class="active">我的笔记</button>
     <button type="button" data-page="learn">从零学起</button>
     <button type="button" data-page="jog">操纵盒</button>
+    <button type="button" data-page="icons">图标大全</button>
     <button type="button" data-page="cheat">速查与资料</button>
   </div>
 </nav>
@@ -417,7 +425,21 @@ nav.pages button{flex:1;padding:10px 4px;font-size:14.5px;white-space:nowrap}
   </section>
 </div>
 
-<!-- ============ 页面四：速查与资料 ============ -->
+<!-- ============ 页面四：图标大全 ============ -->
+<div class="page" id="page-icons">
+  <section>
+    <div class="sec-head"><h2>PC-DMIS 图标大全</h2></div>
+    <p class="sec-sub">2026-12-27 按现场照片和官方 2020.1 文档整理。照片没拍到的工具栏也补了。图标位置随界面布局变，认名字不认位置；鼠标停在图标上会显示名字。</p>
+    <input class="search" id="iconSearch" type="search" placeholder="搜图标：校准 / 圆 / 位置度 / 安全…" aria-label="搜索图标">
+    <div id="iconSections">
+<section class="icon-sec"><div class="sec-head"><h2>先记住一条线</h2></div><p class="sec-sub">图标不是单独用的，干活顺序是：文件 → 测头/角度 → 手动采点 → 建坐标系 → 安全距离 → 自动特征 → 构造 → 评价 → 报告。照片里最上面一排是视图，第二排是模式和图形，第三排是自动特征，第四排是评价（GD&amp;T）。没拍到的工具栏在 View → Toolbars 里打开。</p></section><section class="icon-sec"><div class="sec-head"><h2>顶部下拉框（Settings）</h2></div><p class="sec-sub">照片顶部 STARTUP、A2、PORT 5 1.5X130MM (M2)、T1A0B0、XPLUS、Workplane 这一排。选了只是往程序里插一行，执行才生效。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">STARTUP 视图</td><td>调回保存过的图形视图</td><td>报告截图、看图</td></tr><tr><td class="icon-name">A2 坐标系</td><td>调回保存过的坐标系</td><td>建系后复用、重跑模板</td></tr><tr><td class="icon-name">PORT 5…(M2) 测头</td><td>选测头，插入 LOADPROBE 行</td><td>校准前先对针；Alt+F3 搜 LOADPROBE 查程序有几个针</td></tr><tr><td class="icon-name">T1A0B0 测尖角度</td><td>选角度，插入 TIP 行</td><td>执行 TIP 行测座才转；转完再采原点</td></tr><tr><td class="icon-name">XPLUS 工作面</td><td>选当前工作面方向</td><td>评价距离/角度时选错面结果就错</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Graphic View 视图（第一排立方体）</h2></div><p class="sec-sub">只管右边图形窗口怎么看，不动机器、不改数据。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">X+ / X- / Y+ / Y- / Z+ / Z-</td><td>从六个方向正着看工件</td><td>找图、对位、看孔朝向</td></tr><tr><td class="icon-name">等轴测 Isometric</td><td>斜着看立体图</td><td>看整体、报告截图</td></tr><tr><td class="icon-name">按测头方向看</td><td>沿当前测尖方向看工件</td><td>换角度后确认针朝哪</td></tr><tr><td class="icon-name">实体/线框 Solid</td><td>实体和线框切换</td><td>线框看内部孔，实体看外形</td></tr><tr><td class="icon-name">曲面边 Surface Edges</td><td>描粗曲面边缘</td><td>数模上选面选边</td></tr><tr><td class="icon-name">透明 Transparency</td><td>数模变透明</td><td>看内部特征</td></tr><tr><td class="icon-name">3D 网格 Grid</td><td>显示/隐藏网格</td><td>看位置参考</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Graphic Modes 图形模式（第二排）</h2></div><p class="sec-sub">管图形窗口的操作方式和显示。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">View Setup 视图设置</td><td>分屏、三视图、方向设置</td><td>右边三视图找图</td></tr><tr><td class="icon-name">Save/Create Views 保存视图</td><td>存当前视图以后调回</td><td>报告固定角度截图</td></tr><tr><td class="icon-name">Snapshot 快照（相机）</td><td>插入 SNAPSHOT 行</td><td>执行后截图进报告；工件摆放照片</td></tr><tr><td class="icon-name">Scale to Fit 适合窗口</td><td>图缩放到满屏，Ctrl+Z</td><td>图不见了先点它</td></tr><tr><td class="icon-name">Draw Surfaces 画曲面</td><td>开关实体曲面显示</td><td>选面采点</td></tr><tr><td class="icon-name">Repaint 重绘</td><td>刷新图形</td><td>图花了、没刷新时点</td></tr><tr><td class="icon-name">Center Probe 测头居中</td><td>动画时测头始终在中间</td><td>跟看程序路径</td></tr><tr><td class="icon-name">Curve/Surface 曲线/曲面模式</td><td>线框选曲线、实体选曲面</td><td>自动特征点选数模</td></tr><tr><td class="icon-name">Translate 平移</td><td>拖动平移图形</td><td>找图</td></tr><tr><td class="icon-name">2D/3D Rotate 旋转</td><td>平面/立体旋转图形</td><td>看工件各面</td></tr><tr><td class="icon-name">Program Mode 编程模式</td><td>在图形上点选编程序</td><td>自动特征、QuickFeature</td></tr><tr><td class="icon-name">Text Box 文本框</td><td>挪特征标签、公差框</td><td>报告排版、DimInfo</td></tr><tr><td class="icon-name">Quick Fixture 快速夹具</td><td>拖动夹具和工件模型</td><td>离线编程防撞</td></tr><tr><td class="icon-name">GD&T Selection 选公差</td><td>框选数模/图纸上的形位公差导入</td><td>评价、FCF</td></tr><tr><td class="icon-name">CAD Lighting 光照</td><td>数模光照透明设置</td><td>看图</td></tr><tr><td class="icon-name">Display Symbols 符号</td><td>点/特征符号样式大小</td><td>看采点位置</td></tr><tr><td class="icon-name">Clipping Planes 剖切</td><td>剖开数模看截面</td><td>看内部孔、壁厚</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Probe Mode 测头模式（人头像/箭头）</h2></div><p class="sec-sub">决定机器听谁的：人还是程序。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">Manual 手动（人头像）Alt+X</td><td>操纵盒采点，插入 MODE/MANUAL</td><td>建系采原点、手动平面</td></tr><tr><td class="icon-name">DCC 自动（箭头）Alt+Z</td><td>机器按程序跑，插入 MODE/DCC</td><td>转角度、自动特征、正式测量</td></tr><tr><td class="icon-name">Take Hit 采一点</td><td>手动模式记一个点</td><td>采点</td></tr><tr><td class="icon-name">Erase Hit 删点</td><td>删最近一个点</td><td>采错重采</td></tr><tr><td class="icon-name">Probe Readouts 读数窗</td><td>看当前坐标读数</td><td>对原点、找位置</td></tr><tr><td class="icon-name">Find Nominals 找理论值</td><td>采点自动对数模理论值</td><td>有数模时采点</td></tr><tr><td class="icon-name">Point Only 只采点</td><td>只记点不拟合特征</td><td>特殊采点</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Measured 手动特征</h2></div><p class="sec-sub">先点图标告诉软件要采什么，再用操纵盒采点。建系主要用这排。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">Point 点</td><td>采一个点</td><td>定原点</td></tr><tr><td class="icon-name">Line 线</td><td>至少2点拟合线</td><td>拉直方向</td></tr><tr><td class="icon-name">Plane 面</td><td>至少3点拟合面</td><td>定 Z 方向、基准面</td></tr><tr><td class="icon-name">Circle 圆</td><td>至少3点拟合圆</td><td>孔/圆柱定心</td></tr><tr><td class="icon-name">Round/Square Slot 圆槽/方槽</td><td>采槽</td><td>槽定位</td></tr><tr><td class="icon-name">Cylinder 圆柱 / Cone 圆锥 / Sphere 球 / Torus 圆环</td><td>多层采点拟合</td><td>轴、球心基准</td></tr><tr><td class="icon-name">Set 特征集</td><td>一组特征打包</td><td>阵列孔评价</td></tr><tr><td class="icon-name">Guess 猜测</td><td>按点数自动猜特征类型</td><td>不确定时用，猜错点图标纠正</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Auto Features 自动特征（第三排）</h2></div><p class="sec-sub">点图标开对话框，在数模上点特征或填理论值，Create 插入程序，DCC 执行时机器自己采。照片里 CIR7 就是自动圆。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">Vector Point 矢量点</td><td>带方向的单点</td><td>曲面点、厚度</td></tr><tr><td class="icon-name">Surface Point 曲面点</td><td>曲面上一点</td><td>轮廓检查</td></tr><tr><td class="icon-name">Edge Point 边点 / Angle Point 角点 / Corner Point 拐点</td><td>边、角、拐角点</td><td>边距、倒角</td></tr><tr><td class="icon-name">High Point 最高点</td><td>面上最高处</td><td>平面度辅助</td></tr><tr><td class="icon-name">Line 线 / Plane 面</td><td>自动采线/面</td><td>基准、评价</td></tr><tr><td class="icon-name">Circle 圆</td><td>自动采圆，设点数/深度</td><td>孔径、位置度</td></tr><tr><td class="icon-name">Ellipse 椭圆 / Polygon 多边形</td><td>椭圆、多边形</td><td>特殊孔</td></tr><tr><td class="icon-name">Round/Square/Notch Slot 槽</td><td>圆槽/方槽/缺口槽</td><td>槽宽位置</td></tr><tr><td class="icon-name">Cylinder 圆柱 / Cone 圆锥 / Sphere 球</td><td>自动采立体特征</td><td>轴线、同轴度</td></tr><tr><td class="icon-name">Flush and Gap 面差间隙</td><td>两件高低差（激光）</td><td>钣金装配</td></tr><tr><td class="icon-name">Profile 2D / Blob</td><td>二维轮廓（影像）</td><td>影像机用</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Constructed 构造特征</h2></div><p class="sec-sub">不用采点，用已有特征算出新特征。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">构造点</td><td>交点、中点、投影点</td><td>原点、中心</td></tr><tr><td class="icon-name">构造线</td><td>拟合线、交线、中线</td><td>方向、距离评价</td></tr><tr><td class="icon-name">构造面</td><td>拟合面、中间面、基准面</td><td>建系、平行度</td></tr><tr><td class="icon-name">构造圆</td><td>拟合圆、交圆、孔阵列中心圆</td><td>阵列中心、位置度</td></tr><tr><td class="icon-name">构造槽/圆柱/圆锥</td><td>由已有特征算</td><td>评价</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Alignment 坐标系</h2></div><p class="sec-sub">面定方向、线拉直、点定原点。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">QuickAlign 快速建系</td><td>选好特征一键建系</td><td>3-2-1 建系</td></tr><tr><td class="icon-name">New Alignment 新建</td><td>开坐标系对话框 Insert→Alignment→New</td><td>正式建系</td></tr><tr><td class="icon-name">Save Alignment 保存</td><td>存坐标系文件</td><td>下次复用</td></tr><tr><td class="icon-name">Recall Alignment 调回</td><td>调回存过的坐标系</td><td>重跑模板</td></tr><tr><td class="icon-name">Equate Alignment 等同</td><td>工件挪动后找回坐标系</td><td>工件被碰后恢复</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>ClearanceCube / 安全距离</h2></div><p class="sec-sub">防撞。安全平面 Clearance Planes 在 Insert→Parameter Change 里设，记得全部自动添加。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">ClearanceCube 安全立方体</td><td>在工件外设安全盒，横移走盒外</td><td>自动特征之间防撞</td></tr><tr><td class="icon-name">Show Clearance Plane/Cube</td><td>显示安全面/安全盒</td><td>检查高度够不够</td></tr><tr><td class="icon-name">Path Lines 路径线</td><td>显示针头走的路线</td><td>跑前查撞机</td></tr><tr><td class="icon-name">Regenerate/Optimize Path</td><td>重算/优化路径顺序</td><td>改程序后</td></tr><tr><td class="icon-name">Animate Path 动画</td><td>动画演示采点过程</td><td>离线检查</td></tr><tr><td class="icon-name">Quick Path 快速路径</td><td>自动加避让移动</td><td>QuickFeature 编程</td></tr><tr><td class="icon-name">Auto Wrist 自动转头</td><td>自动选测头角度</td><td>多角度自动特征</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Dimension 评价（第四排 GD&T 符号）</h2></div><p class="sec-sub">特征测完才评价。先选特征，再点图标填公差，Create。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">Location 位置 / Distance 距离（↔）</td><td>坐标位置、两特征距离</td><td>两条线距离就是这个</td></tr><tr><td class="icon-name">Angle Between 角度（∠）</td><td>两特征夹角</td><td>角度检查</td></tr><tr><td class="icon-name">Position 位置度（⌖）</td><td>孔位置偏多少</td><td>最常用</td></tr><tr><td class="icon-name">Flatness 平面度（▱）/ Straightness 直线度（—）</td><td>面/线平不平直不直</td><td>基准面检查</td></tr><tr><td class="icon-name">Circularity 圆度（○）/ Cylindricity 圆柱度（⌭）</td><td>圆/圆柱形状</td><td>孔、轴</td></tr><tr><td class="icon-name">Perpendicularity 垂直度（⊥）/ Parallelism 平行度（∥）</td><td>两特征角度关系</td><td>面、轴</td></tr><tr><td class="icon-name">Concentricity 同心度（◎）/ Coaxiality 同轴度</td><td>中心对不对齐</td><td>孔轴</td></tr><tr><td class="icon-name">Runout 跳动（↗）/ Total Runout 全跳动</td><td>旋转跳动</td><td>轴类</td></tr><tr><td class="icon-name">Profile 轮廓度（⌒/⌓）</td><td>线/面轮廓偏差</td><td>曲面件</td></tr><tr><td class="icon-name">Angularity 倾斜度 / Symmetry 对称度 / Size 尺寸 / Keyin 手输</td><td>倾斜、对称、尺寸、手工录入</td><td>按图纸选</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Edit Window 程序窗口</h2></div><p class="sec-sub">管程序行：标记、执行、改。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">Execute 执行（▶）Ctrl+E</td><td>跑标记的特征</td><td>正式测量</td></tr><tr><td class="icon-name">Mark Current/All/Clear 标记</td><td>标一行/全选/清标记，F3 标一行</td><td>跳步重测、重跑模板全选</td></tr><tr><td class="icon-name">Breakpoint 断点</td><td>程序停在这里</td><td>调试</td></tr><tr><td class="icon-name">Summary/Command/DMIS 模式</td><td>摘要/命令/DMIS 显示</td><td>看程序、改参数用 Command</td></tr><tr><td class="icon-name">Cut/Copy/Paste/Undo</td><td>剪切复制粘贴撤销</td><td>改程序、阵列 Pattern</td></tr><tr><td class="icon-name">Print 打印</td><td>打程序/报告</td><td>存档</td></tr><tr><td class="icon-name">Comment 注释（短信图标）</td><td>插入注释/照片</td><td>工件摆放照片、操作提示</td></tr><tr><td class="icon-name">Status/Report Window</td><td>状态窗/报告窗</td><td>看结果、出报告</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>File Operations 文件</h2></div><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">New/Open/Save/Save As</td><td>新建/打开/保存/另存程序</td><td>开工先存一份</td></tr><tr><td class="icon-name">Close/Quit</td><td>关程序/退出</td><td>收尾</td></tr></table></section><section class="icon-sec"><div class="sec-head"><h2>Graphic Items 显示开关</h2></div><p class="sec-sub">右边图上什么显示什么不显示，找不到东西先查这排是不是关了。</p><table class="icon-table"><tr><th>图标</th><th>干什么</th><th>和什么联动</th></tr><tr><td class="icon-name">Show CAD / GD&T / Notes</td><td>显示数模、数模公差、注释</td><td>选特征、评价</td></tr><tr><td class="icon-name">Feature Label IDs</td><td>显示特征名标签</td><td>找特征</td></tr><tr><td class="icon-name">Show Probe/Machine/Fixture</td><td>显示测头/机器/夹具模型</td><td>离线看路径</td></tr><tr><td class="icon-name">Show Clearance Plane/Cube</td><td>显示安全面/盒</td><td>防撞检查</td></tr><tr><td class="icon-name">Rotation Widget 旋转小方块</td><td>左下角点面转视图</td><td>快速转正视图</td></tr></table></section>
+    </div>
+    <p class="empty" id="iconEmpty">没搜到这个图标。</p>
+    <p class="sec-sub">官方文档：docs.hexagonmi.com/pcdmis/2020.1 工具栏章节。个别图标要对应配置（激光/影像/便携）才显示，现场没有就是没这个配置。</p>
+  </section>
+</div>
+
+<!-- ============ 页面五：速查与资料 ============ -->
 <div class="page" id="page-cheat">
 
   <section>
@@ -516,7 +538,7 @@ nav.pages button{flex:1;padding:10px 4px;font-size:14.5px;white-space:nowrap}
   var pageBtns=Array.prototype.slice.call(document.querySelectorAll('nav.pages button'));
   function showPage(name){
     pageBtns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===name)});
-    ['notes','learn','jog','cheat'].forEach(function(p){
+    ['notes','learn','jog','icons','cheat'].forEach(function(p){
       document.getElementById('page-'+p).classList.toggle('active',p===name);
     });
     window.scrollTo(0,0);
@@ -535,6 +557,23 @@ nav.pages button{flex:1;padding:10px 4px;font-size:14.5px;white-space:nowrap}
     });
     document.getElementById('noteEmpty').style.display=shown?'none':'block';
   });
+
+
+  /* 图标搜索 */
+  var iconSecs=Array.prototype.slice.call(document.querySelectorAll('#iconSections .icon-sec'));
+  var iconSearch=document.getElementById('iconSearch');
+  if(iconSearch){iconSearch.addEventListener('input',function(e){
+    var q=e.target.value.trim().toLowerCase(),shown=0;
+    iconSecs.forEach(function(sec){
+      var rows=sec.querySelectorAll('tr'),secShown=0;
+      rows.forEach(function(r,i){if(i===0)return;
+        var hit=!q||r.textContent.toLowerCase().indexOf(q)!==-1;
+        r.style.display=hit?'':'none';if(hit)secShown++;});
+      sec.style.display=(!q||secShown||sec.textContent.toLowerCase().indexOf(q)!==-1)?'':'none';
+      if(sec.style.display!=='none')shown++;
+    });
+    document.getElementById('iconEmpty').style.display=shown?'none':'block';
+  });}
 
   /* 从零学起 */
   var MODS=[
